@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cargoo Questionnaire & Knowledge Base Platform</title>
+  <style>
+    :root {
+      --color-primary: #0C61A1;
+      --color-primary-hover: #0A558F;
+      --color-primary-dark: #08497A;
+      --color-secondary-blue: #1D74B8;
+      --color-accent-red: #E11D2E;
+      --color-accent-cyan: #4FC6D1;
+      --color-background: #F4F7FA;
+      --color-surface: #FFFFFF;
+      --color-surface-alt: #EEF3F7;
+      --color-border: #D8DEE6;
+      --color-border-strong: #C8D0D9;
+      --color-text: #27323A;
+      --color-text-muted: #6F7C87;
+      --color-text-subtle: #98A2AE;
+      --color-success: #54C0C8;
+      --color-warning: #F0A23A;
+      --color-danger: #E11D2E;
+      --color-info: #1D74B8;
+      --font-family: Arial, Helvetica, Segoe UI, sans-serif;
+      --font-family-alt: Segoe UI, Arial, sans-serif;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 8px;
+      --radius-pill: 999px;
+      --shadow-subtle: 0 1px 2px rgba(16,24,40,0.06);
+      --shadow-card: 0 2px 6px rgba(16,24,40,0.08);
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 12px;
+      --space-lg: 16px;
+      --space-xl: 24px;
+      --space-2xl: 32px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      background: var(--color-background);
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: 12px;
+    }
+
+    body { min-width: 320px; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .topbar {
+      min-height: 46px;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 94px;
+      height: auto;
+      display: block;
+    }
+
+    .tenant {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 1px solid var(--color-border);
+      padding-left: 16px;
+      color: var(--color-text-muted);
+      white-space: nowrap;
+    }
+
+    .global-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+
+    .primary-nav {
+      min-height: 38px;
+      background: var(--color-primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+
+    .primary-nav button {
+      height: 38px;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      padding: 0 2px;
+      white-space: nowrap;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .primary-nav button.active {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 9px;
+    }
+
+    .breadcrumb {
+      min-height: 34px;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      color: var(--color-text-muted);
+    }
+
+    .wrap {
+      padding: 16px;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 4px 0 16px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      margin: 0 0 5px;
+    }
+
+    .page-note { color: var(--color-text-muted); line-height: 1.45; }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-main { grid-template-columns: minmax(0, 1.65fr) minmax(320px, .9fr); }
+
+    .card, .toolbar, .panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar .left, .toolbar .right, .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .panel { padding: 16px; }
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: var(--color-text);
+    }
+
+    .subhead {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--color-text-muted);
+    }
+
+    .input, select, textarea {
+      min-height: 28px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0 10px;
+      font-size: 12px;
+      background: #fff;
+      color: var(--color-text);
+    }
+
+    textarea {
+      min-height: 76px;
+      padding: 9px 10px;
+      resize: vertical;
+    }
+
+    .search { width: 260px; max-width: 100%; }
+
+    .btn {
+      min-height: 28px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      padding: 0 16px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--color-primary);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--color-primary-hover); }
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: .45;
+      background: var(--color-surface-alt);
+      border-color: var(--color-border);
+      color: var(--color-text-muted);
+    }
+    .btn.secondary {
+      background: #fff;
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+    .btn.secondary:hover { background: var(--color-surface-alt); }
+    .btn.ghost {
+      background: #fff;
+      border-color: var(--color-border);
+      color: var(--color-text);
+    }
+    .btn.danger {
+      background: #fff;
+      border-color: rgba(225,29,46,.35);
+      color: var(--color-danger);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 20px;
+      padding: 0 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      border: 1px solid var(--color-border);
+      background: #fff;
+      color: var(--color-text-muted);
+      white-space: nowrap;
+    }
+
+    .badge.red {
+      border-color: rgba(225,29,46,.25);
+      color: var(--color-accent-red);
+      background: rgba(225,29,46,.04);
+    }
+
+    .badge.blue {
+      border-color: rgba(12,97,161,.25);
+      color: var(--color-primary);
+      background: rgba(12,97,161,.04);
+    }
+
+    .badge.cyan {
+      border-color: rgba(79,198,209,.35);
+      color: #217D85;
+      background: rgba(79,198,209,.08);
+    }
+
+    .badge.warn {
+      border-color: rgba(240,162,58,.35);
+      color: #9A651E;
+      background: rgba(240,162,58,.09);
+    }
+
+    .kpi {
+      min-height: 92px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi .label {
+      color: var(--color-text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .kpi .value {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      color: var(--color-primary-dark);
+    }
+
+    .kpi .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--color-text-muted);
+    }
+
+    .tabbar {
+      background: #fff;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      gap: 24px;
+      padding: 0 16px;
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: 12px 0 10px;
+      color: var(--color-text-muted);
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--color-border);
+      padding: 10px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--color-text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      background: var(--color-surface-alt);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    .muted { color: var(--color-text-muted); }
+    .subtle { color: var(--color-text-subtle); }
+    .strong { font-weight: 700; }
+    .nowrap { white-space: nowrap; }
+
+    .progress {
+      height: 8px;
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: var(--value, 0%);
+      background: var(--color-primary);
+    }
+
+    .mini-bars { display: grid; gap: 8px; margin-top: 12px; }
+    .mini-bar {
+      display: grid;
+      grid-template-columns: 132px 1fr 42px;
+      align-items: center;
+      gap: 10px;
+      color: var(--color-text-muted);
+    }
+
+    .list { display: grid; gap: 10px; }
+    .list-item {
+      border: 1px solid var(--color-border);
+      background: #fff;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      display: grid;
+      gap: 8px;
+    }
+
+    .list-item.active {
+      border-color: rgba(12,97,161,.4);
+      box-shadow: inset 3px 0 0 var(--color-primary);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .side-menu {
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .side-menu button {
+      width: 100%;
+      background: #fff;
+      border: 0;
+      border-bottom: 1px solid var(--color-border);
+      min-height: 38px;
+      padding: 0 12px;
+      text-align: left;
+      color: var(--color-text);
+    }
+
+    .side-menu button.active {
+      background: var(--color-surface-alt);
+      color: var(--color-primary);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--color-primary);
+    }
+
+    .question-shell {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      min-height: 520px;
+    }
+
+    .stepper {
+      border-right: 1px solid var(--color-border);
+      background: var(--color-surface-alt);
+      padding: 14px;
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      color: var(--color-text-muted);
+    }
+
+    .step .num {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .step.active {
+      background: #fff;
+      color: var(--color-primary);
+      font-weight: 700;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .step.done .num {
+      border-color: rgba(79,198,209,.45);
+      color: #217D85;
+    }
+
+    .question-body { padding: 18px; }
+    .question { display: none; }
+    .question.active { display: block; }
+    .question h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--color-text);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--color-text-muted);
+    }
+
+    .option-list { display: grid; gap: 8px; margin: 14px 0; }
+    .option {
+      min-height: 42px;
+      border: 1px solid var(--color-border);
+      background: #fff;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .option.selected {
+      border-color: rgba(12,97,161,.45);
+      background: rgba(12,97,161,.04);
+    }
+
+    .score-band {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .score {
+      min-height: 54px;
+      border: 1px solid var(--color-border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      cursor: pointer;
+    }
+
+    .score.active {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background: rgba(12,97,161,.05);
+    }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .article-body {
+      line-height: 1.58;
+      font-size: 13px;
+    }
+
+    .article-body h3 {
+      font-size: 18px;
+      margin: 20px 0 8px;
+    }
+
+    .doc-placeholder {
+      min-height: 170px;
+      border: 1px dashed var(--color-border-strong);
+      background: var(--color-surface-alt);
+      display: grid;
+      place-items: center;
+      color: var(--color-text-muted);
+      text-align: center;
+      padding: 16px;
+    }
+
+    .auth-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 420px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .auth-visual {
+      min-height: 430px;
+      background: var(--color-primary);
+      color: #fff;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: var(--radius-sm);
+    }
+
+    .auth-visual h2 {
+      font-size: 32px;
+      line-height: 1.1;
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: .01em;
+    }
+
+    .login-card { padding: 22px; }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .builder-row {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1.1fr) 150px 110px 105px;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .builder-row:last-child { border-bottom: 0; }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .config-token {
+      border: 1px solid var(--color-border);
+      padding: 12px;
+      display: grid;
+      gap: 6px;
+      background: #fff;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+    .screen-note {
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-accent-cyan);
+      padding: 10px 12px;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 1120px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-main, .article-layout, .auth-layout, .admin-grid { grid-template-columns: 1fr; }
+      .split { grid-template-columns: 220px minmax(0, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .global-actions { width: 100%; justify-content: flex-start; }
+      .tenant { border-left: 0; padding-left: 0; }
+      .wrap { padding: 12px; }
+      .page-head, .toolbar { align-items: stretch; flex-direction: column; }
+      .grid-4, .grid-3, .grid-2, .split, .question-shell, .field-grid, .article-layout, .auth-layout, .admin-grid, .config-grid { grid-template-columns: 1fr; }
+      .stepper { border-right: 0; border-bottom: 1px solid var(--color-border); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .builder-row { grid-template-columns: 28px minmax(0, 1fr); }
+      .builder-row > :nth-child(n+3) { margin-left: 36px; }
+      .search, .input, select, textarea { width: 100%; }
+      .mini-bar { grid-template-columns: 1fr; }
+      table { min-width: 680px; }
+      .table-scroll { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../movlocu0-image.png" alt="Cargoo" />
+      <div class="tenant">
+        <span class="strong">Customer workspace</span>
+        <span>Global Operations</span>
+      </div>
+    </div>
+    <div class="global-actions">
+      <input class="input search" placeholder="Search questionnaires, SOPs, shipments..." />
+      <button class="btn secondary" data-open="auth">SSO Login</button>
+      <span class="badge blue">Admin</span>
+      <span class="badge">M. Santos</span>
+    </div>
+  </header>
+
+  <nav class="primary-nav" aria-label="Primary navigation">
+    <button class="active" data-open="dashboard">Dashboard</button>
+    <button data-open="questionnaires">Questionnaires</button>
+    <button data-open="knowledge">Knowledge Base</button>
+    <button data-open="admin">Admin Portal</button>
+    <button data-open="profile">Profile</button>
+  </nav>
+
+  <div class="breadcrumb">
+    <span>Cargoo Operations Platform</span>
+    <span>/</span>
+    <span id="crumb">Dashboard</span>
+  </div>
+
+  <main class="wrap">
+    <section class="page active" id="dashboard">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <div class="page-note">Wireframe shell for customer-agnostic training readiness, questionnaire completion, and knowledge engagement.</div>
+        </div>
+        <div class="row">
+          <select class="input"><option>All customers</option><option>North America BU</option><option>EMEA Export Desk</option></select>
+          <select class="input"><option>Last 30 days</option><option>Quarter to date</option><option>Year to date</option></select>
+          <button class="btn">Export</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="left">
+          <input class="input search" placeholder="Search users, topics, questionnaires" />
+          <button class="btn secondary">Filter</button>
+          <select class="input"><option>Operational readiness view</option><option>Training engagement view</option><option>Reporting usage view</option></select>
+        </div>
+        <div class="right">
+          <button class="btn ghost">Save view</button>
+          <button class="btn">Assign questionnaire</button>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="card kpi">
+          <div class="label">Questionnaire completion</div>
+          <div class="value">72%</div>
+          <div class="meta"><span>Demo data</span><span class="badge blue">18 pending</span></div>
+        </div>
+        <div class="card kpi">
+          <div class="label">Open training gaps</div>
+          <div class="value">41</div>
+          <div class="meta"><span>Booking, VGM, CBLI</span><span class="badge warn">Review</span></div>
+        </div>
+        <div class="card kpi">
+          <div class="label">Knowledge engagement</div>
+          <div class="value">326</div>
+          <div class="meta"><span>Article views</span><span class="badge cyan">Active</span></div>
+        </div>
+        <div class="card kpi">
+          <div class="label">BI dashboard usage</div>
+          <div class="value">64%</div>
+          <div class="meta"><span>Weekly active users</span><span class="badge">Sample</span></div>
+        </div>
+      </div>
+
+      <div class="grid grid-main" style="margin-top:16px;">
+        <section class="panel">
+          <div class="tabbar" style="margin:-16px -16px 16px;">
+            <div class="tab active">Training gaps</div>
+            <div class="tab">Pending questionnaires</div>
+            <div class="tab">User activity</div>
+          </div>
+          <div class="mini-bars">
+            <div class="mini-bar"><span>Booking Management</span><div class="progress" style="--value:78%"><span></span></div><span>High</span></div>
+            <div class="mini-bar"><span>VGM Submission</span><div class="progress" style="--value:62%"><span></span></div><span>Medium</span></div>
+            <div class="mini-bar"><span>CBLI Submission</span><div class="progress" style="--value:55%"><span></span></div><span>Medium</span></div>
+            <div class="mini-bar"><span>Reporting & BI</span><div class="progress" style="--value:43%"><span></span></div><span>Watch</span></div>
+            <div class="mini-bar"><span>Carrier Interaction</span><div class="progress" style="--value:32%"><span></span></div><span>Low</span></div>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <h2 class="section-title">Recently viewed articles</h2>
+          <div class="list">
+            <div class="list-item">
+              <div class="row" style="justify-content:space-between;"><strong>How CBLI updates affect visibility</strong><span class="badge blue">SOP</span></div>
+              <div class="muted">Documentation / Last viewed 14 minutes ago</div>
+            </div>
+            <div class="list-item">
+              <div class="row" style="justify-content:space-between;"><strong>VGM submission checklist</strong><span class="badge">PDF</span></div>
+              <div class="muted">VGM / Used in questionnaire feedback</div>
+            </div>
+            <div class="list-item">
+              <div class="row" style="justify-content:space-between;"><strong>Booking exception escalation</strong><span class="badge red">Gap</span></div>
+              <div class="muted">Booking Management / Assigned training</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="questionnaires">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Questionnaires</h1>
+          <div class="page-note">Dynamic questionnaire engine with multi-step flow, conditional prompts, autosave states, and completion summary.</div>
+        </div>
+        <div class="row">
+          <button class="btn secondary" id="saveDraft">Save draft</button>
+          <button class="btn" id="resumeQuestionnaire">Resume active questionnaire</button>
+        </div>
+      </div>
+
+      <div class="split">
+        <aside class="side-menu" id="questionCategoryMenu">
+          <button class="active" data-category="general">General Cargoo Knowledge</button>
+          <button data-category="booking">Booking Management</button>
+          <button data-category="visibility">Shipment Visibility</button>
+          <button data-category="carrier">Carrier Interaction</button>
+          <button data-category="vgm">VGM Submission</button>
+          <button data-category="cbli">CBLI Submission</button>
+          <button data-category="documentation">Documentation</button>
+          <button data-category="reporting">Reporting & BI</button>
+        </aside>
+
+        <div class="grid">
+          <div class="toolbar">
+            <div class="left">
+              <input class="input search" placeholder="Search questionnaire sets" />
+              <select class="input"><option>Assigned to me</option><option>All active</option><option>Completed</option></select>
+            </div>
+            <div class="right"><span class="badge cyan">Autosave enabled</span></div>
+          </div>
+
+          <section class="card question-shell">
+            <div class="stepper">
+              <div class="step done"><span class="num">1</span><span>Profile</span></div>
+              <div class="step active"><span class="num">2</span><span>Booking</span></div>
+              <div class="step"><span class="num">3</span><span>Visibility</span></div>
+              <div class="step"><span class="num">4</span><span>Documentation</span></div>
+              <div class="step"><span class="num">5</span><span>Summary</span></div>
+            </div>
+            <div class="question-body">
+              <div class="row" style="justify-content:space-between; margin-bottom:14px;">
+                <div>
+                  <div class="subhead" id="questionCategoryTitle">General Cargoo Knowledge Readiness</div>
+                  <div class="progress" style="--value:40%; width:220px; max-width:100%; margin-top:8px;"><span></span></div>
+                </div>
+                <span class="badge blue">Step 2 of 5</span>
+              </div>
+
+              <div id="questionContent">
+              <article class="question active" data-question="1">
+                <h3>How familiar is your team with the full Cargoo operational workflow?</h3>
+                <p class="muted">Choose the closest operating pattern. Follow-up training recommendations are generated from category gaps.</p>
+                <div class="option-list">
+                  <button class="option selected" type="button"><span>Users understand booking, shipment visibility, documentation, VGM, CBLI, and reporting connections</span><span class="badge blue">Selected</span></button>
+                  <button class="option" type="button"><span>Users understand individual tasks but not the end-to-end process impact</span><span class="badge">Available</span></button>
+                  <button class="option" type="button"><span>Users rely on local SOPs or colleagues for most Cargoo workflow decisions</span><span class="badge warn">Risk</span></button>
+                </div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label>Region</label>
+                    <select><option>EMEA</option><option>Americas</option><option>APAC</option></select>
+                  </div>
+                  <div class="field">
+                    <label>Business unit terminology</label>
+                    <select><option>Shipping Unit</option><option>Origin Office</option><option>Customer Branch</option></select>
+                  </div>
+                </div>
+              </article>
+
+              <article class="question" data-question="2">
+                <h3>Rate the team confidence level for identifying training gaps across Cargoo modules.</h3>
+                <p class="muted">This rating drives the training gap score shown on the completion summary.</p>
+                <div class="score-band">
+                  <button class="score" type="button">1</button><button class="score" type="button">2</button><button class="score active" type="button">3</button><button class="score" type="button">4</button><button class="score" type="button">5</button>
+                </div>
+                <textarea placeholder="Add context for Cargoo training needs">Teams need clearer SOPs that connect operational tasks to visibility and reporting outcomes.</textarea>
+              </article>
+
+              <article class="question" data-question="3">
+                <h3>Completion summary</h3>
+                <div class="grid grid-3" style="margin-top:14px;">
+                  <div class="card kpi"><div class="label">Readiness score</div><div class="value">68</div><div class="meta"><span>Demo</span><span class="badge warn">Moderate</span></div></div>
+                  <div class="card kpi"><div class="label">Training gaps</div><div class="value">6</div><div class="meta"><span>3 high priority</span><span class="badge red">Action</span></div></div>
+                  <div class="card kpi"><div class="label">Suggested SOPs</div><div class="value">9</div><div class="meta"><span>Auto-matched</span><span class="badge cyan">Ready</span></div></div>
+                </div>
+              </article>
+              </div>
+
+              <div class="row" style="justify-content:space-between; border-top:1px solid var(--color-border); padding-top:14px; margin-top:18px;">
+                <button class="btn ghost" id="prevQuestion">Previous</button>
+                <div class="row">
+                  <span class="muted" id="autosave">Saved 12 seconds ago</span>
+                  <button class="btn" id="nextQuestion">Next question</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="knowledge">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Knowledge Base</h1>
+          <div class="page-note">Searchable SOP and training content with related articles, feedback, bookmarks, and recommendation placeholders.</div>
+        </div>
+        <div class="row">
+          <input class="input search" placeholder="Search SOPs, videos, PDFs..." />
+          <button class="btn">Search</button>
+        </div>
+      </div>
+
+      <div class="article-layout">
+        <section class="panel">
+          <div class="tabbar" style="margin:-16px -16px 16px;">
+            <div class="tab active">Article view</div>
+            <div class="tab">SOP documents</div>
+            <div class="tab">Training videos</div>
+            <div class="tab">FAQs</div>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <div>
+              <div class="subhead">Documentation / CBLI Submission</div>
+              <h2 class="section-title" style="font-size:22px; margin-top:6px;">CBLI submission workflow and visibility impact</h2>
+            </div>
+            <div class="row"><span class="badge blue">Bookmarked</span><span class="badge">Updated Q2</span></div>
+          </div>
+          <div class="article-body">
+            <p>This article explains when CBLI data is required, which operational roles are responsible for validation, and how missing CBLI updates affect shipment visibility reporting.</p>
+            <h3>Operational checklist</h3>
+            <ul>
+              <li>Confirm required booking and carrier reference fields before submitting.</li>
+              <li>Validate customer-specific terminology mappings for the assigned workspace.</li>
+              <li>Escalate missing or delayed carrier confirmations through the configured SOP path.</li>
+            </ul>
+            <div class="doc-placeholder">Embedded SOP / PDF viewer placeholder<br />CBLI Submission SOP, customer-specific variant</div>
+            <h3>Feedback</h3>
+            <div class="row">
+              <button class="btn secondary">Useful</button>
+              <button class="btn ghost">Needs detail</button>
+              <button class="btn ghost">Suggest update</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <h2 class="section-title">Categories</h2>
+          <div class="list">
+            <div class="list-item active"><div class="strong">CBLI</div><div class="muted">12 SOPs, 4 videos</div></div>
+            <div class="list-item"><div class="strong">Booking Management</div><div class="muted">18 articles</div></div>
+            <div class="list-item"><div class="strong">VGM</div><div class="muted">9 articles</div></div>
+            <div class="list-item"><div class="strong">Reporting & BI</div><div class="muted">14 guides</div></div>
+          </div>
+          <h2 class="section-title" style="margin-top:18px;">Recommended next</h2>
+          <div class="list">
+            <div class="list-item"><div class="strong">VGM submission checklist</div><div class="muted">Matched from questionnaire gap</div></div>
+            <div class="list-item"><div class="strong">Shipment milestone exception guide</div><div class="muted">AI recommendation placeholder</div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="admin">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Admin Portal</h1>
+          <div class="page-note">Admin management shell for questionnaires, users, customers, knowledge CMS, analytics, and configuration settings.</div>
+        </div>
+        <div class="row">
+          <button class="btn secondary">Bulk import</button>
+          <button class="btn">Create questionnaire</button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <aside class="side-menu">
+          <button class="active">Admin Dashboard</button>
+          <button>Questionnaire Builder</button>
+          <button>User Management</button>
+          <button>Customer Management</button>
+          <button>Knowledge Base CMS</button>
+          <button>Analytics</button>
+          <button>Configuration Settings</button>
+        </aside>
+
+        <div class="grid">
+          <div class="grid grid-3">
+            <div class="card kpi"><div class="label">Active customers</div><div class="value">12</div><div class="meta"><span>Multi-tenant</span><span class="badge blue">Live</span></div></div>
+            <div class="card kpi"><div class="label">Assigned questionnaires</div><div class="value">84</div><div class="meta"><span>Open cycle</span><span class="badge warn">18 due</span></div></div>
+            <div class="card kpi"><div class="label">CMS articles</div><div class="value">126</div><div class="meta"><span>SOP + media</span><span class="badge cyan">Indexed</span></div></div>
+          </div>
+
+          <section class="panel">
+            <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+              <h2 class="section-title" style="margin:0;">Questionnaire builder</h2>
+              <div class="row"><button class="btn ghost">Preview</button><button class="btn">Publish draft</button></div>
+            </div>
+            <div class="builder-row subhead">
+              <span>#</span><span>Question</span><span>Type</span><span>Logic</span><span>Status</span>
+            </div>
+            <div class="builder-row">
+              <span class="strong">1</span><span>Which booking validation process is used before carrier submission?</span><span class="badge">Radio</span><span class="badge blue">Branch</span><span class="badge cyan">Ready</span>
+            </div>
+            <div class="builder-row">
+              <span class="strong">2</span><span>Select SOP topics that require additional training.</span><span class="badge">Multi-select</span><span class="badge">Score</span><span class="badge warn">Review</span>
+            </div>
+            <div class="builder-row">
+              <span class="strong">3</span><span>Describe blockers for VGM or CBLI submission.</span><span class="badge">Text area</span><span class="badge">Optional</span><span class="badge cyan">Ready</span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2 class="section-title">Configuration settings</h2>
+            <div class="config-grid">
+              <div class="config-token"><span class="subhead">Label</span><strong>Shipping Unit</strong><span class="muted">Default tenant term</span></div>
+              <div class="config-token"><span class="subhead">Override</span><strong>Origin Office</strong><span class="muted">Customer-specific term</span></div>
+              <div class="config-token"><span class="subhead">Navigation</span><strong>SOP Documents</strong><span class="muted">Knowledge category alias</span></div>
+            </div>
+          </section>
+
+          <section class="panel table-scroll">
+            <h2 class="section-title">User and customer management</h2>
+            <table>
+              <thead><tr><th>User</th><th>Role</th><th>Customer</th><th>Region</th><th>Last activity</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Ana Becker</td><td>Customer Admin</td><td>Global Operations</td><td>EMEA</td><td>Questionnaire assigned</td><td><span class="badge cyan">Active</span></td></tr>
+                <tr><td>Jon Bell</td><td>Operational User</td><td>Export Desk</td><td>Americas</td><td>Viewed VGM SOP</td><td><span class="badge blue">Training</span></td></tr>
+                <tr><td>Priya Menon</td><td>Read-Only User</td><td>APAC Visibility</td><td>APAC</td><td>Opened BI guide</td><td><span class="badge">Read-only</span></td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="profile">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">User Profile</h1>
+          <div class="page-note">Role, customer access, assigned training, bookmarks, and session preferences.</div>
+        </div>
+        <button class="btn">Save profile</button>
+      </div>
+      <div class="grid grid-2">
+        <section class="panel">
+          <h2 class="section-title">Access</h2>
+          <div class="field-grid">
+            <div class="field"><label>Name</label><input class="input" value="M. Santos" /></div>
+            <div class="field"><label>Role</label><select><option>Admin</option><option>Customer Admin</option><option>Operational User</option><option>Read-Only User</option></select></div>
+            <div class="field"><label>Customer</label><input class="input" value="Global Operations" /></div>
+            <div class="field"><label>Region</label><select><option>EMEA</option><option>Americas</option><option>APAC</option></select></div>
+          </div>
+        </section>
+        <section class="panel">
+          <h2 class="section-title">Assigned training</h2>
+          <div class="list">
+            <div class="list-item"><div class="row" style="justify-content:space-between;"><strong>Booking readiness refresher</strong><span class="badge warn">Due</span></div><div class="progress" style="--value:45%"><span></span></div></div>
+            <div class="list-item"><div class="row" style="justify-content:space-between;"><strong>CBLI submission SOP</strong><span class="badge cyan">In progress</span></div><div class="progress" style="--value:70%"><span></span></div></div>
+            <div class="list-item"><div class="row" style="justify-content:space-between;"><strong>BI dashboard basics</strong><span class="badge blue">Assigned</span></div><div class="progress" style="--value:18%"><span></span></div></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="page" id="auth">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Authentication</h1>
+          <div class="page-note">Login, forgot password, and SSO-ready access pattern for customer-segregated workspaces.</div>
+        </div>
+      </div>
+      <div class="auth-layout">
+        <section class="auth-visual">
+          <div><img src="../movlocu0-image.png" alt="Cargoo" style="background:#fff; padding:8px; width:118px;" /></div>
+          <h2>Operational knowledge and questionnaire readiness in one workspace.</h2>
+          <div class="row"><span class="badge" style="background:#fff;">Multi-tenant</span><span class="badge" style="background:#fff;">Role-based</span><span class="badge" style="background:#fff;">SSO-ready</span></div>
+        </section>
+        <section class="card login-card">
+          <h2 class="section-title" style="font-size:22px;">Sign in</h2>
+          <div class="field" style="margin-top:16px;"><label>Email</label><input class="input" placeholder="name@company.com" /></div>
+          <div class="field" style="margin-top:12px;"><label>Password</label><input class="input" type="password" placeholder="Password" /></div>
+          <div class="row" style="justify-content:space-between; margin:14px 0;"><label class="row"><input type="checkbox" /> Keep me signed in</label><button class="btn ghost">Forgot password</button></div>
+          <button class="btn" style="width:100%;">Login</button>
+          <button class="btn secondary" style="width:100%; margin-top:8px;">Continue with SSO</button>
+          <div style="border-top:1px solid var(--color-border); margin:18px 0 14px;"></div>
+          <h3 class="section-title" style="font-size:16px;">Forgot password</h3>
+          <div class="field"><label>Recovery email</label><input class="input" placeholder="name@company.com" /></div>
+          <button class="btn ghost" style="width:100%; margin-top:8px;">Send reset link</button>
+          <div class="screen-note" style="margin-top:16px;">Session handling and tenant selection would be API-backed in the production implementation.</div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const navButtons = document.querySelectorAll('[data-open]');
+    const pages = document.querySelectorAll('.page');
+    const crumb = document.getElementById('crumb');
+    const labels = {
+      dashboard: 'Dashboard',
+      questionnaires: 'Questionnaires',
+      knowledge: 'Knowledge Base',
+      admin: 'Admin Portal',
+      profile: 'User Profile',
+      auth: 'Authentication'
+    };
+
+    function openPage(id) {
+      pages.forEach((page) => page.classList.toggle('active', page.id === id));
+      navButtons.forEach((button) => button.classList.toggle('active', button.dataset.open === id));
+      crumb.textContent = labels[id] || id;
+      window.localStorage.setItem('cargoo-active-page', id);
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+
+    navButtons.forEach((button) => button.addEventListener('click', () => openPage(button.dataset.open)));
+    openPage(window.localStorage.getItem('cargoo-active-page') || 'dashboard');
+
+    const questionContent = document.getElementById('questionContent');
+    const questionSteps = document.querySelectorAll('.stepper .step');
+    const questionProgress = document.querySelector('.question-body .progress');
+    const questionStepBadge = document.querySelector('.question-body .badge.blue');
+    const questionCategoryTitle = document.getElementById('questionCategoryTitle');
+    const nextQuestion = document.getElementById('nextQuestion');
+    const prevQuestion = document.getElementById('prevQuestion');
+    const autosave = document.getElementById('autosave');
+    const saveDraft = document.getElementById('saveDraft');
+    const resumeQuestionnaire = document.getElementById('resumeQuestionnaire');
+    const questionCategoryMenu = document.getElementById('questionCategoryMenu');
+    let questions = document.querySelectorAll('.question');
+    let currentQuestion = Number(window.localStorage.getItem('cargoo-question-index') || 0);
+    let currentCategory = window.localStorage.getItem('cargoo-question-category') || 'general';
+
+    const questionBank = {
+      general: {
+        label: 'General Cargoo Knowledge',
+        title: 'General Cargoo Knowledge Readiness',
+        primary: 'How familiar is your team with the full Cargoo operational workflow?',
+        helper: 'Choose the closest operating pattern. Follow-up training recommendations are generated from category gaps.',
+        options: [
+          ['Users understand booking, shipment visibility, documentation, VGM, CBLI, and reporting connections', 'Selected', 'blue'],
+          ['Users understand individual tasks but not the end-to-end process impact', 'Available', ''],
+          ['Users rely on local SOPs or colleagues for most Cargoo workflow decisions', 'Risk', 'warn']
+        ],
+        rating: 'Rate the team confidence level for identifying training gaps across Cargoo modules.',
+        note: 'Teams need clearer SOPs that connect operational tasks to visibility and reporting outcomes.',
+        summary: ['68', '6', '9']
+      },
+      booking: {
+        label: 'Booking Management',
+        title: 'Booking Management Readiness',
+        primary: 'How does your team validate booking readiness before carrier submission?',
+        helper: 'This checks whether users understand the booking workflow before handoff to the carrier.',
+        options: [
+          ['Checklist review across shipment details, sailing schedule, and documentation status', 'Selected', 'blue'],
+          ['Manual coordinator review in email or spreadsheet', 'Available', ''],
+          ['Carrier portal validation only after booking is submitted', 'Risk', 'warn']
+        ],
+        rating: 'Rate team confidence for booking changes, amendments, and carrier confirmation follow-up.',
+        note: 'Users need more training on booking amendments and confirming carrier acceptance status.',
+        summary: ['72', '5', '7']
+      },
+      visibility: {
+        label: 'Shipment Visibility',
+        title: 'Shipment Visibility Readiness',
+        primary: 'Which shipment visibility events does your team actively monitor in Cargoo?',
+        helper: 'Visibility answers identify gaps around milestones, exceptions, and customer updates.',
+        options: [
+          ['ETD, ETA, vessel departure, arrival, and exception milestones', 'Selected', 'blue'],
+          ['Only exceptions raised by customer service or carriers', 'Available', ''],
+          ['Visibility checks happen outside Cargoo and are updated manually later', 'Risk', 'warn']
+        ],
+        rating: 'Rate confidence for resolving missing milestones, late carrier events, and exception updates.',
+        note: 'Teams need clearer SOPs for late milestones, missing carrier events, and exception ownership.',
+        summary: ['61', '8', '10']
+      },
+      carrier: {
+        label: 'Carrier Interaction',
+        title: 'Carrier Interaction Readiness',
+        primary: 'How does your team manage carrier communication and confirmation follow-up?',
+        helper: 'Carrier interaction questions surface training needs around confirmations, changes, and escalation.',
+        options: [
+          ['Carrier confirmations and exceptions are tracked against the booking workflow in Cargoo', 'Selected', 'blue'],
+          ['Teams use carrier emails and update Cargoo after confirmation', 'Available', ''],
+          ['Carrier updates are mostly handled outside the platform with no standard escalation path', 'Risk', 'warn']
+        ],
+        rating: 'Rate confidence for carrier escalation, booking change communication, and confirmation tracking.',
+        note: 'Teams need a single escalation SOP for delayed confirmations and carrier schedule changes.',
+        summary: ['64', '7', '8']
+      },
+      vgm: {
+        label: 'VGM Submission',
+        title: 'VGM Submission Readiness',
+        primary: 'When does your team confirm VGM status during the operational workflow?',
+        helper: 'VGM answers identify whether users understand timing, responsibility, and exception handling.',
+        options: [
+          ['Before cutoff, with ownership and exception status visible in Cargoo', 'Selected', 'blue'],
+          ['After booking confirmation when documentation teams request it', 'Available', ''],
+          ['Only when a carrier or customer flags a missing VGM submission', 'Risk', 'warn']
+        ],
+        rating: 'Rate confidence for VGM cutoff awareness, status tracking, and exception escalation.',
+        note: 'Users need clearer examples for VGM cutoffs, ownership, and late submission escalation.',
+        summary: ['59', '9', '11']
+      },
+      cbli: {
+        label: 'CBLI Submission',
+        title: 'CBLI Submission Readiness',
+        primary: 'How does your team validate CBLI data before submission?',
+        helper: 'CBLI questions focus on required fields, documentation impact, and visibility dependencies.',
+        options: [
+          ['Required booking, carrier reference, and customer fields are checked before submission', 'Selected', 'blue'],
+          ['CBLI data is checked during document preparation only', 'Available', ''],
+          ['Teams submit with incomplete references and resolve gaps after carrier feedback', 'Risk', 'warn']
+        ],
+        rating: 'Rate confidence for CBLI field validation, submission timing, and issue resolution.',
+        note: 'Teams need practical examples of required CBLI fields and downstream visibility impact.',
+        summary: ['63', '7', '9']
+      },
+      documentation: {
+        label: 'Documentation',
+        title: 'Documentation Management Readiness',
+        primary: 'Which documentation activities are standardized for your team in Cargoo?',
+        helper: 'Documentation answers identify SOP needs around ownership, upload status, and correction loops.',
+        options: [
+          ['Document status, owner, and correction steps are tracked in the operational workflow', 'Selected', 'blue'],
+          ['Documents are uploaded when available, with follow-up managed by email', 'Available', ''],
+          ['Document exceptions are handled locally without a shared SOP or status view', 'Risk', 'warn']
+        ],
+        rating: 'Rate confidence for document upload, correction handling, and customer-specific SOP use.',
+        note: 'Teams need a standard correction loop for missing documents and customer-specific SOP variants.',
+        summary: ['70', '5', '8']
+      },
+      reporting: {
+        label: 'Reporting & BI',
+        title: 'Reporting & BI Readiness',
+        primary: 'How often does your team use reporting or BI dashboards to review operational performance?',
+        helper: 'Reporting answers connect questionnaire gaps to dashboard adoption and training engagement.',
+        options: [
+          ['Weekly operational reviews use Cargoo reports, BI dashboards, and training gap data', 'Selected', 'blue'],
+          ['Reports are used when management requests a status update', 'Available', ''],
+          ['Users export data manually and build separate reports outside the platform', 'Risk', 'warn']
+        ],
+        rating: 'Rate confidence for using reporting filters, BI dashboards, and operational KPI drill-downs.',
+        note: 'Users need training on filters, dashboard definitions, and how BI usage links to process improvement.',
+        summary: ['66', '6', '10']
+      }
+    };
+
+    function badgeClass(token) {
+      return token ? `badge ${token}` : 'badge';
+    }
+
+    function renderQuestionSet(categoryKey) {
+      const set = questionBank[categoryKey] || questionBank.general;
+      currentCategory = categoryKey;
+      if (questionCategoryTitle) questionCategoryTitle.textContent = set.title;
+      if (questionContent) {
+        questionContent.innerHTML = `
+          <article class="question active" data-question="1">
+            <h3>${set.primary}</h3>
+            <p class="muted">${set.helper}</p>
+            <div class="option-list">
+              ${set.options.map((option, index) => `
+                <button class="option${index === 0 ? ' selected' : ''}" type="button">
+                  <span>${option[0]}</span>
+                  <span class="${badgeClass(option[2])}">${option[1]}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Region</label>
+                <select><option>EMEA</option><option>Americas</option><option>APAC</option></select>
+              </div>
+              <div class="field">
+                <label>Business unit terminology</label>
+                <select><option>Shipping Unit</option><option>Origin Office</option><option>Customer Branch</option></select>
+              </div>
+            </div>
+          </article>
+
+          <article class="question" data-question="2">
+            <h3>${set.rating}</h3>
+            <p class="muted">This rating drives the training gap score shown on the completion summary.</p>
+            <div class="score-band">
+              <button class="score" type="button">1</button><button class="score" type="button">2</button><button class="score active" type="button">3</button><button class="score" type="button">4</button><button class="score" type="button">5</button>
+            </div>
+            <textarea placeholder="Add context for ${set.label} training needs">${set.note}</textarea>
+          </article>
+
+          <article class="question" data-question="3">
+            <h3>${set.label} completion summary</h3>
+            <div class="grid grid-3" style="margin-top:14px;">
+              <div class="card kpi"><div class="label">Readiness score</div><div class="value">${set.summary[0]}</div><div class="meta"><span>Wireframe</span><span class="badge warn">Moderate</span></div></div>
+              <div class="card kpi"><div class="label">Training gaps</div><div class="value">${set.summary[1]}</div><div class="meta"><span>High priority review</span><span class="badge red">Action</span></div></div>
+              <div class="card kpi"><div class="label">Suggested SOPs</div><div class="value">${set.summary[2]}</div><div class="meta"><span>Auto-matched</span><span class="badge cyan">Ready</span></div></div>
+            </div>
+          </article>
+        `;
+      }
+      questions = document.querySelectorAll('.question');
+      bindQuestionControls();
+      window.localStorage.setItem('cargoo-question-category', categoryKey);
+    }
+
+    function showQuestion(index) {
+      currentQuestion = Math.max(0, Math.min(index, questions.length - 1));
+      questions.forEach((question, questionIndex) => question.classList.toggle('active', questionIndex === currentQuestion));
+      questionSteps.forEach((step, stepIndex) => {
+        step.classList.toggle('done', stepIndex < currentQuestion + 1);
+        step.classList.toggle('active', stepIndex === currentQuestion + 1);
+      });
+      if (questionProgress) questionProgress.style.setProperty('--value', `${Math.min(100, 20 + currentQuestion * 40)}%`);
+      if (questionStepBadge) questionStepBadge.textContent = currentQuestion === questions.length - 1 ? 'Summary' : `Step ${currentQuestion + 2} of 5`;
+      if (nextQuestion) nextQuestion.textContent = currentQuestion === questions.length - 1 ? 'Submit summary' : 'Next question';
+      if (prevQuestion) prevQuestion.disabled = currentQuestion === 0;
+      if (autosave) autosave.textContent = currentQuestion === questions.length - 1 ? 'Summary ready' : 'Saved just now';
+      window.localStorage.setItem('cargoo-question-index', String(currentQuestion));
+    }
+
+    function bindQuestionControls() {
+      document.querySelectorAll('.option-list .option').forEach((option) => {
+        option.addEventListener('click', () => {
+          option.parentElement.querySelectorAll('.option').forEach((item) => {
+            item.classList.remove('selected');
+            const badge = item.querySelector('.badge');
+            if (badge && badge.textContent === 'Selected') {
+              badge.textContent = item.textContent.includes('outside') || item.textContent.includes('Only when') || item.textContent.includes('incomplete') ? 'Risk' : 'Available';
+              badge.className = badge.textContent === 'Risk' ? 'badge warn' : 'badge';
+            }
+          });
+          option.classList.add('selected');
+          const selectedBadge = option.querySelector('.badge');
+          if (selectedBadge) {
+            selectedBadge.textContent = 'Selected';
+            selectedBadge.className = 'badge blue';
+          }
+          if (autosave) autosave.textContent = 'Autosaved selection';
+        });
+      });
+
+      document.querySelectorAll('.score-band .score').forEach((score) => {
+        score.addEventListener('click', () => {
+          score.parentElement.querySelectorAll('.score').forEach((item) => item.classList.remove('active'));
+          score.classList.add('active');
+          if (autosave) autosave.textContent = `Autosaved rating ${score.textContent}`;
+        });
+      });
+    }
+
+    if (questionCategoryMenu) {
+      questionCategoryMenu.querySelectorAll('button').forEach((button) => {
+        button.addEventListener('click', () => {
+          questionCategoryMenu.querySelectorAll('button').forEach((item) => item.classList.remove('active'));
+          button.classList.add('active');
+          renderQuestionSet(button.dataset.category || 'general');
+          if (autosave) autosave.textContent = `${button.textContent} examples loaded`;
+          showQuestion(0);
+        });
+      });
+    }
+
+    if (saveDraft) {
+      saveDraft.addEventListener('click', () => {
+        if (autosave) autosave.textContent = 'Draft saved manually';
+        saveDraft.textContent = 'Draft saved';
+        window.setTimeout(() => { saveDraft.textContent = 'Save draft'; }, 1400);
+      });
+    }
+
+    if (resumeQuestionnaire) {
+      resumeQuestionnaire.addEventListener('click', () => {
+        openPage('questionnaires');
+        showQuestion(currentQuestion);
+        if (autosave) autosave.textContent = 'Active questionnaire resumed';
+      });
+    }
+
+    if (nextQuestion) {
+      nextQuestion.addEventListener('click', () => {
+        if (currentQuestion === questions.length - 1) {
+          nextQuestion.textContent = 'Summary submitted';
+          if (autosave) autosave.textContent = 'Training gaps updated';
+          return;
+        }
+        showQuestion(currentQuestion + 1);
+      });
+    }
+    if (prevQuestion) prevQuestion.addEventListener('click', () => showQuestion(currentQuestion - 1));
+    if (questionCategoryMenu) {
+      questionCategoryMenu.querySelectorAll('button').forEach((button) => {
+        button.classList.toggle('active', button.dataset.category === currentCategory);
+      });
+    }
+    renderQuestionSet(currentCategory);
+    showQuestion(currentQuestion);
+  </script>
+</body>
+</html>
